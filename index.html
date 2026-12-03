@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phase 2 Drainage Cleaning System — 3D Model & Simulation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="title-group">
+        <span class="phase-pill">PHASE 2 FUTURE SCOPE</span>
+        <h1>Automated Side-Mounted Drainage Trash Collector</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="status-badge" class="status-badge active">AUTO-CLEANING ACTIVE</span>
+        <button id="btn-export-stl" class="btn btn-outline" title="Download 3D assembly as STL CAD mesh">
+          Export 3D Model (.STL)
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <main class="viewport-wrap">
+        <canvas id="viewport"></canvas>
+        <div id="labels-layer" class="labels-layer"></div>
+
+        <div class="camera-bar">
+          <span class="cam-title">Camera Views:</span>
+          <button class="cam-btn active" data-preset="overview">3D Overview</button>
+          <button class="cam-btn" data-preset="mesh">Perpendicular Mesh</button>
+          <button class="cam-btn" data-preset="collector">Side Collector & Bin</button>
+          <button class="cam-btn" data-preset="sensor">Water Sensor</button>
+          <button class="cam-btn" data-preset="top">Top-Down Flow</button>
+        </div>
+
+        <div class="controls-hint">
+          Left-drag: Rotate 3D &nbsp;|&nbsp; Scroll: Zoom &nbsp;|&nbsp; Right-drag: Pan
+        </div>
+      </main>
+
+      <aside class="sidebar">
+        <section class="card">
+          <h2>Live Telemetry</h2>
+          <div class="telemetry-grid">
+            <div class="tel-item full">
+              <span class="tel-label">Machine State</span>
+              <span id="tel-state" class="tel-value accent">LOWERING SCOOP</span>
+            </div>
+            <div class="tel-item full">
+              <div class="level-header">
+                <span class="tel-label">Water Level vs Threshold</span>
+                <span id="tel-level" class="tel-value">58% / Min 35%</span>
+              </div>
+              <div class="level-bar">
+                <div id="level-bar-fill" class="level-bar-fill"></div>
+                <div id="level-bar-thresh" class="level-bar-thresh" title="Minimum water level to run"></div>
+              </div>
+            </div>
+            <div class="tel-item">
+              <span class="tel-label">Trapped at Mesh</span>
+              <span id="tel-trapped" class="tel-value">0</span>
+            </div>
+            <div class="tel-item">
+              <span class="tel-label">Collected in Bin</span>
+              <span id="tel-collected" class="tel-value green">0</span>
+            </div>
+            <div class="tel-item">
+              <span class="tel-label">Cycles Done</span>
+              <span id="tel-cycles" class="tel-value">0</span>
+            </div>
+            <div class="tel-item">
+              <span class="tel-label">Flow Mode</span>
+              <span class="tel-value">Continuous</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Jury Demo Scenarios</h2>
+          <div class="scenario-row">
+            <button id="sc-low" class="btn btn-sm">Below Min (20%)</button>
+            <button id="sc-normal" class="btn btn-sm btn-accent">Normal Flow (58%)</button>
+            <button id="sc-high" class="btn btn-sm">High Surge (88%)</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Simulation Parameters</h2>
+          <div class="slider-group">
+            <label>
+              <span>Water Level</span>
+              <strong id="water-level-val">58%</strong>
+            </label>
+            <input id="water-level" type="range" min="10" max="100" value="58" />
+          </div>
+
+          <div class="slider-group">
+            <label>
+              <span>Minimum Level Threshold</span>
+              <strong id="min-level-val">35%</strong>
+            </label>
+            <input id="min-level" type="range" min="15" max="75" value="35" />
+          </div>
+
+          <div class="slider-group">
+            <label>
+              <span>Water Flow Speed</span>
+              <strong id="flow-speed-val">0.65x</strong>
+            </label>
+            <input id="flow-speed" type="range" min="10" max="150" value="65" />
+          </div>
+
+          <div class="slider-group">
+            <label>
+              <span>Floating Trash Rate</span>
+              <strong id="trash-rate-val">0.55x</strong>
+            </label>
+            <input id="trash-rate" type="range" min="0" max="150" value="55" />
+          </div>
+
+          <div class="slider-group">
+            <label>
+              <span>Collector Arm Speed</span>
+              <strong id="machine-speed-val">1.00x</strong>
+            </label>
+            <input id="machine-speed" type="range" min="50" max="200" value="100" />
+          </div>
+
+          <div class="toggles">
+            <label class="toggle-row">
+              <input id="auto-mode" type="checkbox" checked />
+              <span>Auto-Run Above Min Level</span>
+            </label>
+            <label class="toggle-row">
+              <input id="show-labels" type="checkbox" checked />
+              <span>Show 3D Component Labels</span>
+            </label>
+          </div>
+
+          <div class="action-buttons">
+            <button id="btn-drop-trash" class="btn">Drop Trash Batch</button>
+            <button id="btn-empty-bin" class="btn">Empty Bin</button>
+            <button id="btn-pause" class="btn full-span">Pause Simulation</button>
+          </div>
+        </section>
+
+        <section class="card legend-card">
+          <h2>System Architecture (Phase 2)</h2>
+          <ol class="arch-list">
+            <li><strong>Perpendicular Mesh:</strong> Lets water pass freely while blocking floating solid trash.</li>
+            <li><strong>Water Level Sensor:</strong> Monitors flow depth; triggers continuous operation only when flow ≥ normal/min level.</li>
+            <li><strong>Side-Mounted Collector:</strong> Positioned outside the channel so it never obstructs water flow.</li>
+            <li><strong>Perforated Scoop Rake:</strong> Scoops trapped debris and drains excess water back into the drain.</li>
+            <li><strong>Trash Collector Bin:</strong> Receives poured trash on the side bank for easy disposal.</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

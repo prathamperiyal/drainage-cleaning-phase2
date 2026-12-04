@@ -34,3 +34,5 @@ Regenerate static models anytime with:
 ```bash
 python3 export_3d_model.py
 ```
+## Team Members
+- [Nishanth] (@Nishanth4ce))](https://github.com/Nishanth4ce) — Role (Hardware & ESP32)
